@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: dim_assets
+    description: "Asset reference dimension unifying equities, ETFs, and crypto pairs."
+    columns:
+      - name: asset_symbol
+        tests: [not_null, unique]
+      - name: asset_class
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['Equity', 'ETF', 'Crypto', 'Other']
+
+  - name: fct_daily_market_metrics
+    description: "Unified daily OHLCV, VWAP, returns, moving averages, and rolling volatility."
+    columns:
+      - name: trade_date
+        tests: [not_null]
+      - name: asset_symbol
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_assets')
+              field: asset_symbol
+      - name: close_price
+        tests: [not_null]
+
+  - name: mart_crypto_equity_correlation
+    description: "Rolling 30-day Pearson correlation between crypto pairs and SPY/QQQ."
+    columns:
+      - name: trade_date
+        tests: [not_null]
+      - name: crypto_symbol
+        tests: [not_null]
+      - name: equity_symbol
+        tests: [not_null]

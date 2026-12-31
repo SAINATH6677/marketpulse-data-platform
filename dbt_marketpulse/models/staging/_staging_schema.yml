@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: stg_crypto_trades
+    description: "Cleaned, UTC-typed, deduplicated crypto trade ticks from Binance WebSocket."
+    columns:
+      - name: symbol
+        tests: [not_null]
+      - name: trade_id
+        tests: [not_null]
+      - name: price
+        tests: [not_null]
+      - name: quantity
+        tests: [not_null]
+      - name: trade_date
+        tests: [not_null]
+
+  - name: stg_stock_ohlcv
+    description: "Cleaned, typed, deduplicated daily stock OHLCV bars from Yahoo Finance."
+    columns:
+      - name: trade_date
+        tests: [not_null]
+      - name: ticker
+        tests: [not_null]
+      - name: close_price
+        tests: [not_null]
+      - name: volume
+        tests: [not_null]

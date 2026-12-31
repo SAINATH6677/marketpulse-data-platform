@@ -1,0 +1,28 @@
+version: 2
+
+sources:
+  - name: bronze
+    description: "Immutable Hive-partitioned Parquet files landed by Phase 1 ingestion."
+    meta:
+      external_location: "../data/bronze/{name}/**/*.parquet"
+    tables:
+      - name: crypto_trades
+        description: "Raw Binance WebSocket trade ticks partitioned by ingestion_date and symbol."
+        columns:
+          - name: trade_id
+            description: "Unique exchange trade identifier."
+          - name: symbol
+            description: "Trading pair symbol (BTCUSDT, ETHUSDT, SOLUSDT)."
+          - name: price
+            description: "Execution price in USDT."
+          - name: quantity
+            description: "Base asset trade quantity."
+      - name: stock_ohlcv
+        description: "Daily equity/ETF OHLCV bars from Yahoo Finance partitioned by trade_date."
+        columns:
+          - name: trade_date
+            description: "Trading session date (YYYY-MM-DD)."
+          - name: ticker
+            description: "Equity or ETF ticker symbol."
+          - name: close
+            description: "Session closing price."

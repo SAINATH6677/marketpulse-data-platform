@@ -1,0 +1,7 @@
+dbt_marketpulse:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: '../data/marketpulse.duckdb'
+      threads: 4

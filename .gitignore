@@ -5,3 +5,7 @@ __pycache__/
 *.duckdb
 *.duckdb.wal
 .env
+dbt_marketpulse/target/
+dbt_marketpulse/logs/
+dbt_marketpulse/dbt_packages/
+dbt_marketpulse/.user.yml
